@@ -1,0 +1,187 @@
+*azkar.txt*  Islamic reminders for Neovim
+
+Author:   JOSA-OpenLab
+License:  MIT
+Homepage: https://github.com/JOSA-OpenLab/azkar.nvim
+
+==============================================================================
+CONTENTS                                                      *azkar-contents*
+
+    1. Introduction ............................ |azkar-introduction|
+    2. Requirements ............................ |azkar-requirements|
+    3. Installation ............................ |azkar-installation|
+    4. Configuration ........................... |azkar-configuration|
+    5. Commands ................................ |azkar-commands|
+    6. Keymaps ................................. |azkar-keymaps|
+    7. API ..................................... |azkar-api|
+    8. Calculation Methods ..................... |azkar-methods|
+
+==============================================================================
+1. INTRODUCTION                                            *azkar-introduction*
+
+azkar.nvim is a Neovim plugin that provides Islamic reminders, starting with
+prayer times powered by the Al-Adhan API (https://aladhan.com/).
+
+Features:
+- Display daily prayer times in a beautiful centered popup
+- Location-based prayer times (by city or coordinates)
+- Shows current Hijri date
+- Highlights the next upcoming prayer
+- Customizable UI and calculation methods
+
+==============================================================================
+2. REQUIREMENTS                                            *azkar-requirements*
+
+- Neovim >= 0.7
+- plenary.nvim (https://github.com/nvim-lua/plenary.nvim)
+- curl (for API requests)
+
+==============================================================================
+3. INSTALLATION                                            *azkar-installation*
+
+Using lazy.nvim: >lua
+    {
+      "JOSA-OpenLab/azkar.nvim",
+      dependencies = { "nvim-lua/plenary.nvim" },
+      config = function()
+        require("azkar").setup()
+      end,
+    }
+<
+
+Using packer.nvim: >lua
+    use {
+      "JOSA-OpenLab/azkar.nvim",
+      requires = { "nvim-lua/plenary.nvim" },
+      config = function()
+        require("azkar").setup()
+      end
+    }
+<
+
+==============================================================================
+4. CONFIGURATION                                          *azkar-configuration*
+
+Call the setup function with your preferred options: >lua
+
+    require("azkar").setup({
+      location = {
+        city = "Amman",
+        country = "Jordan",
+        -- OR use coordinates:
+        -- latitude = 31.9454,
+        -- longitude = 35.9284,
+      },
+      method = 4,  -- Umm Al-Qura University, Makkah
+      ui = {
+        width = 50,
+        height = 16,
+        border = "rounded",
+        title = " 🕌 Prayer Times ",
+      },
+      keymaps = {
+        toggle = "<leader>pt",
+        setup_location = "<leader>pl",
+      },
+    })
+<
+
+                                                          *azkar-config-location*
+location ~
+    Configure your location for accurate prayer times.
+    
+    city      (string)  Your city name
+    country   (string)  Your country name
+    latitude  (number)  Latitude coordinate (for precise location)
+    longitude (number)  Longitude coordinate (for precise location)
+
+                                                            *azkar-config-method*
+method ~
+    Calculation method for prayer times. See |azkar-methods| for options.
+    Default: 4 (Umm Al-Qura University, Makkah)
+
+                                                                *azkar-config-ui*
+ui ~
+    Configure the popup appearance.
+    
+    width   (number)  Popup width in characters
+    height  (number)  Popup height in lines
+    border  (string)  Border style: "none", "single", "double", "rounded"
+    title   (string)  Popup title
+
+                                                           *azkar-config-keymaps*
+keymaps ~
+    Configure keyboard shortcuts.
+    
+    toggle         (string)  Toggle prayer times popup
+    setup_location (string)  Open location setup prompt
+
+==============================================================================
+5. COMMANDS                                                    *azkar-commands*
+
+                                                                        *:Azkar*
+:Azkar
+    Toggle the prayer times popup. If location is not set, will prompt for it.
+
+                                                              *:AzkarSetLocation*
+:AzkarSetLocation
+    Open an interactive prompt to set your location by city name or
+    coordinates.
+
+==============================================================================
+6. KEYMAPS                                                      *azkar-keymaps*
+
+Default keymaps (can be changed in configuration):
+
+    <leader>pt  Toggle prayer times popup
+    <leader>pl  Set location
+
+Within the popup:
+    q          Close the popup
+    <Esc>      Close the popup
+
+==============================================================================
+7. API                                                              *azkar-api*
+
+                                                                 *azkar.setup()*
+azkar.setup({opts})
+    Initialize the plugin with the given configuration options.
+
+                                                                  *azkar.show()*
+azkar.show()
+    Display the prayer times popup.
+
+                                                                 *azkar.close()*
+azkar.close()
+    Close the prayer times popup.
+
+                                                                *azkar.toggle()*
+azkar.toggle()
+    Toggle the prayer times popup visibility.
+
+                                                          *azkar.set_location()*
+azkar.set_location()
+    Open the interactive location setup prompt.
+
+==============================================================================
+8. CALCULATION METHODS                                          *azkar-methods*
+
+Available calculation methods for prayer times:
+
+    0   Shia Ithna-Ansari
+    1   University of Islamic Sciences, Karachi
+    2   Islamic Society of North America (ISNA)
+    3   Muslim World League (MWL)
+    4   Umm Al-Qura University, Makkah
+    5   Egyptian General Authority of Survey
+    7   Institute of Geophysics, University of Tehran
+    8   Gulf Region
+    9   Kuwait
+    10  Qatar
+    11  Majlis Ugama Islam Singapura, Singapore
+    12  Union Organization Islamic de France
+    13  Diyanet İşleri Başkanlığı, Turkey
+    14  Spiritual Administration of Muslims of Russia
+
+==============================================================================
+vim:tw=78:ts=8:ft=help:norl:

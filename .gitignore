@@ -1,0 +1,26 @@
+# Compiled Lua files
+*.luac
+
+# Generated documentation
+doc/tags
+
+# Neovim swap files
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.sublime-*
+
+# Test coverage
+coverage/
+luacov.*
+
+# Dependencies (if using any local package manager)
+.luarocks/
+lua_modules/
